@@ -7,7 +7,7 @@ Environment=PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin
 Environment=DISPLAY=:0
 Environment=HOME=/home/damindu
 Type=simple
-ExecStart=/usr/sbin/kanata
+ExecStart=/usr/sbin/kanata --cfg /home/damindu/.config/kanata/kanata.kbd
 Restart=no
 
 [Install]
