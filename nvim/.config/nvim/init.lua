@@ -101,6 +101,20 @@ require('mini.pick').setup({
   -- },
 })
 
+MiniPick.registry.files = function(local_opts, opts)
+  local_opts = local_opts or {}
+
+  local is_git = vim.fn.system('git rev-parse --is-inside-work-tree 2>/dev/null'):match('true')
+
+  if is_git then
+    local_opts.tool = 'git'
+  else
+    local_opts.tool = vim.fn.executable('rg') == 1 and 'rg' or nil
+  end
+
+  return MiniPick.builtin.files(local_opts, opts)
+end
+
 -- vim.keymap.set('n', '<leader>pf', function()
 --     require('mini.pick').builtin.cli({
 --         command = {
