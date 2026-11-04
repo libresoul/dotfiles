@@ -26,7 +26,7 @@ bind '"\e\r":"xdg-open .\n"'
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
-. "/home/damindu/.local/share/bob/env/env.sh"
+# . "/home/damindu/.local/share/bob/env/env.sh"
 # . /usr/share/autojump/autojump.bash
 . /usr/share/fzf/completion.bash
 . /usr/share/fzf/key-bindings.bash
