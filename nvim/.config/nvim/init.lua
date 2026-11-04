@@ -189,6 +189,12 @@ vim.keymap.set("v", "<leader>ff", function() conform.format() end)
 -- LSP
 require("mason-lspconfig").setup()
 
+vim.lsp.config('qmlls', {
+  cmd = { 'qmlls6' },
+  root_markers = { '.git', '.qmllint.ini', 'qmldir', 'shell.qml' },
+})
+vim.lsp.enable('qmlls')
+
 vim.lsp.config('lua_ls', {
   settings = {
     Lua = {
